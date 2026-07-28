@@ -64,8 +64,8 @@ export function Skills() {
           {skillOrbit.map((label, i) => {
             const angle = (i / skillOrbit.length) * Math.PI * 2;
             const radius = 42;
-            const x = 50 + Math.cos(angle) * radius;
-            const y = 50 + Math.sin(angle) * radius;
+            const x = (50 + Math.cos(angle) * radius).toFixed(4);
+            const y = (50 + Math.sin(angle) * radius).toFixed(4);
             return (
               <span
                 key={label}
