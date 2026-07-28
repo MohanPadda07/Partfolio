@@ -30,8 +30,10 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className={`${display.variable} ${mono.variable}`}>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${display.variable} ${mono.variable}`} suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   );
 }
