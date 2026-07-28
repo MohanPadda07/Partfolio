@@ -1,7 +1,6 @@
 "use client";
 
-import Image from "next/image";
-import { aboutFacts, profile, terminalCommands } from "@/data/portfolio";
+import { aboutFacts, profile } from "@/data/portfolio";
 import { Section } from "@/components/section";
 
 export function About() {
@@ -26,28 +25,45 @@ export function About() {
             ))}
           </ul>
         </div>
-        <div data-reveal className="terminal-wrap">
-          <Image
-            src="/images/about-terminal.png"
-            alt=""
-            fill
-            className="terminal-image"
-            sizes="(max-width: 800px) 100vw, 50vw"
-          />
-          <div className="terminal" aria-label="Terminal profile">
-            {terminalCommands.map((x) => (
-              <div key={x.command}>
-                <code>
-                  mohan@core:~$ {x.command}
-                </code>
-                {x.lines.map((line) => (
-                  <p key={line}>{line}</p>
-                ))}
-              </div>
+        <div data-reveal className="about-panel glass-panel" aria-label="Recruiter snapshot">
+          <div className="about-panel-head">
+            <p className="about-kicker">Recruiter snapshot</p>
+            <h3>{profile.name}</h3>
+            <p>
+              {profile.education.degree.split("|")[0].trim()} at {profile.education.school}.
+            </p>
+          </div>
+
+          <div className="about-stat-grid">
+            <article className="about-stat">
+              <span>Recent role</span>
+              <strong>Deployment Specialist</strong>
+              <p>Yobo AI</p>
+            </article>
+            <article className="about-stat">
+              <span>Focus</span>
+              <strong>Full-stack products</strong>
+              <p>AI systems and software engineering</p>
+            </article>
+            <article className="about-stat">
+              <span>Location</span>
+              <strong>{profile.location}</strong>
+              <p>Studying and building in Ontario</p>
+            </article>
+            <article className="about-stat">
+              <span>Education</span>
+              <strong>September 2025 - June 2029</strong>
+              <p>Computer Science at UTM</p>
+            </article>
+          </div>
+
+          <div className="about-proof">
+            {aboutFacts.map((fact) => (
+              <article key={fact} className="about-proof-item">
+                <span aria-hidden />
+                <p>{fact}</p>
+              </article>
             ))}
-            <code>
-              mohan@core:~$ <em />
-            </code>
           </div>
         </div>
       </div>
